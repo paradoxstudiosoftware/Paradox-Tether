@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paradox Tether</title>
+<meta name="description" content="Free tethering app for Mac. Shoot, and the photo is on your screen.">
+<meta property="og:title" content="Paradox Tether">
+<meta property="og:description" content="Free tethering app for Mac. Shoot, and the photo is on your screen.">
+<meta property="og:image" content="https://paradoxx89.github.io/Paradox-Tether/img/icona.png">
+<link rel="icon" href="img/favicon.png">
+<script src="lingua.js"></script>
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<header class="wrap top">
+  <a class="brand" href="#"><img src="img/icona.png" alt="">Paradox Tether</a>
+  <div class="langs">
+    <button type="button" data-set="it" aria-label="Italiano">IT</button>
+    <button type="button" data-set="en" aria-label="English">EN</button>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <h1><span data-l="it">Scatti. È già sullo schermo.</span><span data-l="en">You shoot. It’s already on screen.</span></h1>
+      <div>
+        <p data-l="it">Colleghi la fotocamera al Mac con un cavo e ogni foto arriva grande, numerata e nella cartella giusta.</p>
+        <p data-l="en">Connect your camera to your Mac with a cable and every photo arrives large, numbered and in the right folder.</p>
+        <a class="get" href="https://github.com/Paradoxx89/Paradox-Tether/releases/latest/download/Paradox-Tether.dmg"><span data-l="it">Scarica per Mac</span><span data-l="en">Download for Mac</span></a>
+        <span class="need"><span data-l="it">Gratis. Serve macOS 15.6 o successivo.<br><a href="#apri">Leggi come aprirla la prima volta</a> e <a href="changelog.html">cosa c’è di nuovo</a>.</span><span data-l="en">Free. Requires macOS 15.6 or later.<br><a href="#apri">Read how to open it the first time</a> and <a href="changelog.html">what’s new</a>.</span></span>
+      </div>
+    </div>
+
+    <div class="app" role="group" aria-label="Demo">
+      <div class="bar">
+        <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+        <b>PARADOX <span>TETHER</span></b>
+        <span class="cam">DC-S5M2X</span>
+      </div>
+      <div class="body">
+        <div class="side">
+          <div class="row"><span data-l="it">tempo</span><span data-l="en">shutter</span><span>1/125</span></div>
+          <div class="row"><span data-l="it">diaframma</span><span data-l="en">aperture</span><span>f/2.8</span></div>
+          <div class="row"><span>iso</span><span>100</span></div>
+          <button class="shoot" type="button" id="shoot"><span data-l="it">Scatta</span><span data-l="en">Shoot</span><kbd aria-hidden="true">⌘↩</kbd></button>
+        </div>
+        <div class="view">
+          <div class="stage" id="stage"></div>
+          <div class="strip" id="strip"></div>
+          <div class="log" id="log" role="status"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap feats" id="funzioni">
+    <div class="feats-top">
+      <h2><span data-l="it">Tutto il set in una finestra</span><span data-l="en">The whole set in one window</span></h2>
+      <button type="button" class="pause" id="pause" aria-pressed="false"><span class="on"><span data-l="it">Ferma le animazioni</span><span data-l="en">Stop animations</span></span><span class="off"><span data-l="it">Riavvia le animazioni</span><span data-l="en">Play animations</span></span></button>
+    </div>
+
+    <article class="feat">
+      <div class="say">
+        <h3><span data-l="it">Inquadri e metti a fuoco dal Mac</span><span data-l="en">Frame and focus from your Mac</span></h3>
+        <p data-l="it">Scatti in verticale? La live view si raddrizza. Clicchi dove vuoi il fuoco e il focus peaking colora i bordi nitidi.</p>
+        <p data-l="en">Shooting vertically? Live view turns upright. Click where you want focus, and focus peaking colors the sharp edges.</p>
+      </div>
+      <div class="demo d-live" data-steps="4" data-still="4" aria-hidden="true">
+        <div class="tag">live</div>
+        <div class="turn"><img src="img/foto-1.webp" alt="" loading="lazy"><img class="peak" src="img/peaking-1.webp" alt="" loading="lazy"><i class="af"></i></div>
+        <svg class="cur" viewBox="0 0 20 24"><path d="M2 1l15 13h-8l-4 8z" fill="#fff" stroke="#000" stroke-width="1.3"/></svg>
+        <div class="deg"><span class="a">0°</span><span class="b">90°</span></div>
+      </div>
+    </article>
+
+    <article class="feat">
+      <div class="say">
+        <h3><span data-l="it">Regoli una foto, le altre arrivano già così</span><span data-l="en">Adjust one photo, the next arrive that way</span></h3>
+        <p data-l="it">Lavori sul RAW con strumenti da sviluppo vero. Poi ogni scatto nuovo riceve le stesse regolazioni appena entra, e il cliente vede subito il look finale.</p>
+        <p data-l="en">Work on the RAW with real development tools. Then every new shot gets the same adjustments as it comes in, and your client sees the final look right away.</p>
+      </div>
+      <div class="demo d-adj" data-steps="6" data-still="6" aria-hidden="true">
+        <div class="pics"><img src="img/foto-4.webp" alt="" loading="lazy"><img class="next n1" src="img/foto-1.webp" alt="" loading="lazy"><img class="next n2" src="img/foto-3.webp" alt="" loading="lazy"></div>
+        <div class="knobs">
+          <div class="k k1"><span data-l="it">Temperatura</span><span data-l="en">Temperature</span><i></i></div>
+          <div class="k k2"><span data-l="it">Esposizione</span><span data-l="en">Exposure</span><i></i></div>
+          <div class="k k3"><span data-l="it">Contrasto</span><span data-l="en">Contrast</span><i></i></div>
+          <div class="auto"><span data-l="it">Nuovo scatto: regolazioni applicate</span><span data-l="en">New shot: adjustments applied</span></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="feat">
+      <div class="say">
+        <h3><span data-l="it">Intervieni solo dove serve</span><span data-l="en">Work only where it matters</span></h3>
+        <p data-l="it">Le maschere riconoscono da sole soggetto, sfondo e persone. Spegni il colore del fondale, schiarisci un viso o scaldi la pelle senza ritagliare niente a mano.</p>
+        <p data-l="en">Masks recognize subject, background and people on their own. Mute the backdrop’s color, brighten a face or warm the skin without cutting anything out by hand.</p>
+      </div>
+      <div class="demo d-mask" data-steps="4" data-still="4" aria-hidden="true">
+        <div class="turn"><img src="img/foto-2.webp" alt="" loading="lazy"><img class="bg" src="img/foto-2.webp" alt="" loading="lazy"><i class="red"></i></div>
+        <div class="chips"><span class="c1"><span data-l="it">Sfondo</span><span data-l="en">Background</span></span><span class="c2"><span data-l="it">Saturazione</span><span data-l="en">Saturation</span></span><span class="c3"><span data-l="it">Esposizione</span><span data-l="en">Exposure</span></span></div>
+      </div>
+    </article>
+
+    <article class="feat">
+      <div class="say">
+        <h3><span data-l="it">Scegli le foto senza toccare il mouse</span><span data-l="en">Pick photos without touching the mouse</span></h3>
+        <p data-l="it">Un tasto per le stelle, uno per i preferiti, uno per eliminare. Ci hai ripensato? Comando Z e la foto torna al suo posto.</p>
+        <p data-l="en">One key for stars, one for favorites, one to delete. Changed your mind? Command Z and the photo is back in place.</p>
+      </div>
+      <div class="demo d-pick" data-steps="5" data-still="2" aria-hidden="true">
+        <div class="cards">
+          <div class="p p1"><img src="img/foto-1.webp" alt="" loading="lazy"><b>★★★★★</b></div>
+          <div class="p p2"><img src="img/foto-2.webp" alt="" loading="lazy"><b>♥</b></div>
+          <div class="p p3"><img src="img/foto-3.webp" alt="" loading="lazy"></div>
+          <div class="p p4"><img src="img/foto-5.webp" alt="" loading="lazy"></div>
+        </div>
+        <div class="keys"><kbd class="q1">5</kbd><kbd class="q2">P</kbd><kbd class="q3">⌫</kbd><kbd class="q4">⌘Z</kbd></div>
+      </div>
+    </article>
+
+    <article class="feat">
+      <div class="say">
+        <h3><span data-l="it">Tre esposizioni, un file solo</span><span data-l="en">Three exposures, one file</span></h3>
+        <p data-l="it">L’app scatta la serie, allinea le foto e le unisce in un DNG a 16 bit. Recuperi luci e ombre e lo sviluppi come un RAW.</p>
+        <p data-l="en">The app shoots the series, aligns the photos and merges them into a 16-bit DNG. You keep highlights and shadows and develop it like a RAW.</p>
+      </div>
+      <div class="demo d-hdr" data-steps="4" data-still="4" aria-hidden="true">
+        <img class="e e1" src="img/foto-5.webp" alt="" loading="lazy"><img class="e e3" src="img/foto-5.webp" alt="" loading="lazy"><img class="e e2" src="img/foto-5.webp" alt="" loading="lazy">
+        <div class="ev"><span>-2 EV</span><span>0</span><span>+2 EV</span></div>
+        <div class="tag">HDR</div>
+      </div>
+    </article>
+
+    <article class="feat">
+      <div class="say">
+        <h3><span data-l="it">Il cliente vede solo la foto</span><span data-l="en">Your client sees only the photo</span></h3>
+        <p data-l="it">Una finestra pulita sul monitor, sulla TV o sull’iPad. Tu scegli e regoli sul Mac, sullo schermo grande compare solo l’immagine.</p>
+        <p data-l="en">A clean window on a monitor, a TV or an iPad. You pick and adjust on your Mac, and only the image appears on the big screen.</p>
+      </div>
+      <div class="demo d-client" data-steps="3" data-still="1" aria-hidden="true">
+        <div class="tv"><img class="c c1" src="img/foto-4.webp" alt="" loading="lazy"><img class="c c2" src="img/foto-2.webp" alt="" loading="lazy"><img class="c c3" src="img/foto-1.webp" alt="" loading="lazy"></div>
+        <div class="mac"><div class="mb"><i></i><i></i><i></i></div><div class="mv"><div class="ml"><u></u><u></u><u></u></div><div class="mi"><img class="c c1" src="img/foto-4.webp" alt="" loading="lazy"><img class="c c2" src="img/foto-2.webp" alt="" loading="lazy"><img class="c c3" src="img/foto-1.webp" alt="" loading="lazy"></div><div class="ml"><u></u><u></u><u></u><u></u></div></div></div>
+      </div>
+    </article>
+
+    <div class="also">
+      <h3><span data-l="it">E poi</span><span data-l="en">And also</span></h3>
+      <ul data-l="it">
+        <li>Se il cavo si stacca, l’app si ricollega da sola.</li>
+        <li>Le foto si rinominano e si numerano mentre arrivano.</li>
+        <li>Importi le tue LUT .cube e le vedi subito sulle foto.</li>
+        <li>Spirale di Fibonacci, sezione aurea e cornici per i formati social sulla live view.</li>
+        <li>Esporti in JPEG, HEIC o TIFF a 16 bit.</li>
+        <li>Parla italiano, inglese, spagnolo, francese e tedesco.</li>
+      </ul>
+      <ul data-l="en">
+        <li>If the cable comes loose, the app reconnects on its own.</li>
+        <li>Photos are renamed and numbered as they arrive.</li>
+        <li>Import your .cube LUTs and see them on your photos right away.</li>
+        <li>Fibonacci spiral, golden ratio and social crop guides on live view.</li>
+        <li>Export to JPEG, HEIC or 16-bit TIFF.</li>
+        <li>It speaks Italian, English, Spanish, French and German.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="cams">
+    <div class="wrap">
+      <h2><span data-l="it">Quali fotocamere</span><span data-l="en">Which cameras</span></h2>
+      <div>
+        <p data-l="it">È nata su Lumix S5 IIX. Le altre marche sono in beta: i comandi ci sono, ma non sono ancora stati provati con una fotocamera vera. Prima di un lavoro importante fai una prova.</p>
+        <p data-l="en">It was born on the Lumix S5 IIX. The other brands are in beta: the controls are there, but they haven’t been tested with a real camera yet. Try it before an important job.</p>
+        <ul class="makes">
+          <li>Panasonic Lumix</li>
+          <li>Sony <small>beta</small></li>
+          <li>Nikon <small>beta</small></li>
+          <li>Canon <small>beta</small></li>
+          <li>Leica <small>beta</small></li>
+          <li>Hasselblad <small data-l="it">beta, si scatta dalla fotocamera</small><small data-l="en">beta, shoot from the camera</small></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap first" id="apri">
+    <div>
+      <h2><span data-l="it">Aprirla la prima volta</span><span data-l="en">Opening it the first time</span></h2>
+      <p class="why" data-l="it">L’app non è registrata presso Apple, quindi al primo avvio macOS la blocca. Si sblocca una volta sola.</p>
+      <p class="why" data-l="en">The app isn’t registered with Apple, so macOS blocks it on first launch. You only need to allow it once.</p>
+    </div>
+    <ol data-l="it">
+      <li><span>Apri il file scaricato e trascina Paradox Tether nella cartella Applicazioni.</span></li>
+      <li><span>Apri l’app. macOS dice che non può verificarla: premi Fine, non Sposta nel Cestino.</span></li>
+      <li><span>Vai in Impostazioni di Sistema, Privacy e sicurezza. Scorri fino a Sicurezza e premi Apri comunque accanto a Paradox Tether.</span></li>
+      <li><span>Conferma con Apri comunque e inserisci la password del Mac. Dalla volta dopo si apre con un doppio clic.</span></li>
+    </ol>
+    <ol data-l="en">
+      <li><span>Open the downloaded file and drag Paradox Tether to the Applications folder.</span></li>
+      <li><span>Open the app. macOS says it can’t verify it: click Done, not Move to Trash.</span></li>
+      <li><span>Go to System Settings, Privacy &amp; Security. Scroll to Security and click Open Anyway next to Paradox Tether.</span></li>
+      <li><span>Confirm with Open Anyway and enter your Mac password. From then on it opens with a double-click.</span></li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><a href="https://www.paradoxstudio.it">Paradox Studio</a></span>
+    <nav>
+      <a href="changelog.html"><span data-l="it">Novità</span><span data-l="en">What’s new</span></a>
+      <a href="https://github.com/Paradoxx89/Paradox-Tether/releases"><span data-l="it">Tutte le versioni</span><span data-l="en">All versions</span></a>
+      <a href="https://github.com/Paradoxx89/Paradox-Tether/issues"><span data-l="it">Segnala un problema</span><span data-l="en">Report a problem</span></a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  document.addEventListener("lingua", function () { say(); });
+
+  // Demo: ogni scatto arriva nella finestra e nella striscia.
+  var photos = ["img/foto-1.webp", "img/foto-2.webp", "img/foto-3.webp", "img/foto-4.webp", "img/foto-5.webp"];
+  var stage = document.getElementById("stage"), strip = document.getElementById("strip"), log = document.getElementById("log");
+  var count = 0, last = 0;
+  photos.forEach(function (p) { new Image().src = p; });
+  function name(n) { return "Studio_" + ("000" + n).slice(-4) + ".RW2"; }
+  function say() { log.textContent = (root.lang === "it" ? "Scaricato " : "Downloaded ") + name(last); }
+  function show(n, animate) {
+    last = n;
+    var img = new Image();
+    img.src = photos[(n - 1) % photos.length];
+    img.alt = name(n);
+    if (animate) img.className = "land";
+    stage.replaceChildren(img);
+    strip.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-current", +b.dataset.n === n); });
+    say();
+  }
+  function shoot(animate) {
+    count += 1;
+    var n = count, b = document.createElement("button"), t = new Image();
+    b.type = "button"; b.dataset.n = n; b.setAttribute("aria-label", name(n));
+    if (animate) b.className = "land";
+    t.src = photos[(n - 1) % photos.length]; t.alt = "";
+    b.appendChild(t);
+    b.addEventListener("click", function () { show(n, false); });
+    strip.appendChild(b);
+    if (strip.children.length > 12) strip.removeChild(strip.firstChild);
+    show(n, animate);
+    strip.scrollLeft = strip.scrollWidth;
+  }
+  shoot(false);
+  document.getElementById("shoot").addEventListener("click", function () { shoot(true); });
+  // Schermate delle funzioni: avanzano a passi solo quando si vedono.
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches, stopped = still;
+  var demos = [].map.call(document.querySelectorAll(".demo"), function (el) {
+    return { el: el, steps: +el.dataset.steps, still: +el.dataset.still, at: 0, seen: false };
+  });
+  function step(d, n) {
+    d.at = n;
+    for (var i = 1; i <= d.steps; i++) d.el.classList.toggle("s" + i, i <= n);
+  }
+  demos.forEach(function (d) { step(d, stopped ? d.still : 0); });
+  var watch = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      demos.forEach(function (d) { if (d.el === e.target) { d.seen = e.isIntersecting; } });
+    });
+  }, { threshold: .45 });
+  demos.forEach(function (d) { watch.observe(d.el); });
+  setInterval(function () {
+    if (stopped) return;
+    demos.forEach(function (d) {
+      if (!d.seen) return;
+      // Sull'ultimo passo si resta un giro in più, per guardare il risultato.
+      if (d.at >= d.steps) { d.wait = (d.wait || 0) + 1; if (d.wait < 2) return; d.wait = 0; step(d, 0); } else step(d, d.at + 1);
+    });
+  }, 1300);
+  var pause = document.getElementById("pause");
+  function markPause() { pause.setAttribute("aria-pressed", stopped); }
+  pause.addEventListener("click", function () {
+    stopped = !stopped;
+    if (stopped) demos.forEach(function (d) { step(d, d.still); });
+    markPause();
+  });
+  markPause();
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && e.metaKey) { e.preventDefault(); shoot(true); }
+  });
+})();
+</script>
+</body>
+</html>
